@@ -97,7 +97,8 @@ jobs:
           cd ./ios
           git clone --branch=fastlane-ios --depth=1 https://${{ github.repository_owner }}:${{ github.token }}@github.com/${{ github.repository }} fastlane
           cd fastlane
-          
+
+          mkdir -p "metadata/en-US"
           printf "%s" "${{ github.event.release.body }}" > "metadata/en-US/release_notes.txt"
           
           # Force push to fastlane branch
